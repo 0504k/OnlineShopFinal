@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Shop</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f5f6fa;
+            color: #222;
+        }
+        header {
+            background: #172554;
+            color: white;
+            padding: 25px 50px;
+        }
+        header h1 { margin: 0; }
+        nav { margin-top: 15px; }
+        nav a {
+            color: white;
+            margin-right: 20px;
+            text-decoration: none;
+        }
+        main { padding: 35px 50px; }
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .product {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .price { color: #172554; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Online Shop</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/products">Products</a>
+        <a href="/register">Register</a>
+        <a href="/admin">Admin Panel</a>
+    </nav>
+</header>
+
+<main>
+    <h2>Welcome to Our Online Shop!</h2>
+    <p>Discover our products and find what you need.</p>
+
+    <h2>Our Products</h2>
+
+    <div class="products">
+        <div class="product" th:each="product : ${products}">
+            <h3 th:text="${product.name}">Product Name</h3>
+            <p th:text="${product.description}">Description</p>
+            <p class="price">
+                $<span th:text="${product.price}">0.00</span>
+            </p>
+            <p>
+                Available: <span th:text="${product.quantity}">0</span>
+            </p>
+            <a th:href="@{/products/{id}(id=${product.id})}">View Details</a>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

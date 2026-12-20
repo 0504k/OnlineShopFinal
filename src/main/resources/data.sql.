@@ -1,0 +1,25 @@
+INSERT INTO products (name, description, price, quantity, category)
+VALUES
+('Dress', 'Size S, Cotton', 110.00, 10, 'Clothing'),
+('Coat', 'Size M, Wool', 400.00, 5, 'Clothing'),
+('Electric Toothbrush', 'Dyson, 2-year warranty', 450.00, 8, 'Electronics'),
+('Smart Watch', 'Apple, 2-year warranty', 350.00, 12, 'Electronics');
+
+
+INSERT INTO customers (name, email, phone)
+VALUES
+('Alex Johnson', 'alex@example.com', '+996700123456'),
+('Emma Smith', 'emma@example.com', '+996555123456');
+
+
+INSERT INTO orders (customer_id, total_amount, status, order_date)
+VALUES
+(1, 510.00, 'NEW', CURRENT_TIMESTAMP),
+(2, 400.00, 'PROCESSING', CURRENT_TIMESTAMP);
+
+
+INSERT INTO order_items (order_id, product_id, quantity, price)
+VALUES
+(1, 1, 1, 110.00),
+(1, 2, 1, 400.00),
+(2, 2, 1, 400.00);

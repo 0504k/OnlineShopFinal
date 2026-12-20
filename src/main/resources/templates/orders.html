@@ -1,0 +1,95 @@
+```html
+< !DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Orders - Online Shop</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+        h1 {
+            color: #1e293b;
+        }
+        a, button {
+            background: #1e40af;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 25px;
+        }
+        th, td {
+            padding: 13px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background: #1e293b;
+            color: white;
+        }
+        input {
+            padding: 8px;
+            width: 110px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Customer Orders</h1>
+
+<a href="/admin">Back to Admin Panel</a>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Customer</th>
+        <th>Total Amount</th>
+        <th>Status</th>
+        <th>Order Date</th>
+        <th>Update Status</th>
+        <th>Delete</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="order : ${orders}">
+        <td th:text="${order.id}"></td>
+        <td th:text="${order.customer != null ? order.customer.name : 'N/A'}"></td>
+        <td th:text="${order.totalAmount}"></td>
+        <td th:text="${order.status}"></td>
+        <td th:text="${order.orderDate}"></td>
+
+        <td>
+            <form action="/admin/orders/update-status" method="post">
+                <input type="hidden" name="id" th:value="${order.id}">
+                <input type="text" name="status"
+                       th:value="${order.status}" required>
+                <button type="submit">Update</button>
+            </form>
+        </td>
+
+        <td>
+            <a th:href="@{/admin/orders/delete/{id}(id=${order.id})}"
+               onclick="return confirm('Delete this order?')">
+                Delete
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
+```

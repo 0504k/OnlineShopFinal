@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Our Products</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            margin: 0;
+            color: #222;
+        }
+        header {
+            background: #172554;
+            color: white;
+            padding: 25px 50px;
+        }
+        main { padding: 35px 50px; }
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .product {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .price {
+            color: #172554;
+            font-weight: bold;
+        }
+        a { color: #172554; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Our Products</h1>
+    <a href="/" style="color:white;">Back to Home</a>
+</header>
+
+<main>
+    <div class="products">
+        <div class="product" th:each="product : ${products}">
+            <h2 th:text="${product.name}">Product Name</h2>
+            <p th:text="${product.description}">Description</p>
+            <p class="price">
+                $<span th:text="${product.price}">0.00</span>
+            </p>
+            <p>
+                Quantity: <span th:text="${product.quantity}">0</span>
+            </p>
+            <p>
+                Category: <span th:text="${product.category}">Category</span>
+            </p>
+            <a th:href="@{/products/{id}(id=${product.id})}">View Details</a>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
