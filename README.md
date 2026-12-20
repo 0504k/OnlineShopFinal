@@ -242,7 +242,70 @@ During the development of this project, I gained practical experience in:
 - Deploying a web application to a cloud hosting platform.
 
 ---
+---
 
+## Domain Description
+
+OnlineShopFinal is an e-commerce management system designed to demonstrate the main processes of an online store.
+
+The system manages four main domain entities:
+
+- **Product** — contains product name, description, price, quantity, and category.
+- **Customer** — stores customer information.
+- **Order** — represents a purchase made by a customer.
+- **OrderItem** — connects products with orders and stores item quantities and prices.
+
+The system uses relational database relationships to maintain data consistency. One customer can have multiple orders, and each order can contain multiple order items.
+
+## Build and Run Instructions
+
+### Prerequisites
+- Java JDK 17
+- Apache Maven
+- Git
+
+### Clone the repository
+
+```bash
+git clone https://github.com/0504k/OnlineShopFinal.git
+cd OnlineShopFinal
+```
+
+### Run the application
+
+```bash
+mvn spring-boot:run
+```
+
+The application runs locally at:
+
+http://localhost:8080
+
+### Build the project
+
+```bash
+mvn clean package
+```
+
+## Endpoint List
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Opens the main web page |
+| GET | `/api/products` | Retrieves the product list |
+
+**Note:** The endpoint list above includes the routes identified for the current project. Other controller routes should be added according to their actual `@GetMapping`, `@PostMapping`, `@PutMapping`, and `@DeleteMapping` annotations.
+
+## Configuration and SQL Scripts
+
+The project includes:
+
+- `application.properties` — local application and database configuration.
+- `application-render.properties` — deployment configuration for Render.
+- `schema.sql` — database table definitions.
+- `data.sql` — initial sample data.
+
+---
 ##  Author
 
 **Fatima Melisova**
